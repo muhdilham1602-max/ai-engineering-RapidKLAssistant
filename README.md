@@ -51,7 +51,12 @@ The bus and rail snapshots are retained for reproducibility with their dates, SH
 
 Topics 1-3 individual artefacts are prepared. The official bus feed was downloaded, its structured pipeline was built, and a deterministic repeatability check passed on the preserved snapshot. The bus notebook was run in Google Colab. The rail feed has been downloaded and structurally inspected as a candidate next-stage data source; it has not yet been integrated into the assistant. The completed Topic 4 data quality audit is included in `docs/week4_data_quality_audit.md`.
 
+## Topic 5 • Model selection
 
+[Decision record v1.0](docs/week5_model_selection_decision_record.md) — 24 December 2026. Selected local RKL-MNB v1.0 for prototype intent classification. MNB and BNB each scored 10/10 on the synthetic English/Malay set. 1NN scored 9/10 and misclassified the fare request E09. No execution errors occurred.
 
+[Ten questions and rubric](evaluation/week5_private_eval.json) · [Measured results](evaluation/week5_evaluation_results.csv) · [Reproducible script](scripts/week5_model_selection.py)
 
+Run `python scripts/week5_model_selection.py` from the repository root with Python 3.12 (standard library only). This refits all three models and replaces the results CSV with fresh timings. Use a working copy to retain the original measurements.
 
+The [Topic 4 conditional gate](docs/week4_data_quality_audit.md) still applies. Next steps are to handle unfamiliar questions and duplicate stop names, check static disclosures and official referrals, revalidate the [snapshot](data/week3_manifest.json) before release and complete [E1–E7](docs/week2_evaluation_criteria.md). The approximately 2% missing-trip caveat remains. The trial did not test actual route answers or live services.
